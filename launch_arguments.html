@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1071,6 +1071,34 @@
     
   
     Filtering Duplicates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="external_programs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External Programs
   
 
     
@@ -3007,34 +3035,6 @@
   
   
     <li class="md-nav__item">
-      <a href="support.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Financial Support
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="changelog.html" class="md-nav__link">
         
   
@@ -3254,7 +3254,7 @@
 
 <h1 id="launch_arguments">launch arguments<a class="headerlink" href="#launch_arguments" title="Permanent link">&para;</a></h1>
 <p>You can launch the program with several different arguments to alter core behaviour. If you are not familiar with this, you are essentially putting additional text after the launch command that runs the program. You can run this straight from a terminal console (usually good to test with), or you can bundle it into an easy shortcut that you only have to double-click. An example of a launch command with arguments:</p>
-<div class="highlight"><pre><span></span><code>C:\Hydrus Network\hydrus_client.exe -d=&quot;E:\hydrus db&quot; --no_db_temp_files
+<div class="highlight"><pre><span></span><code>C:\Hydrus Network\hydrus_client.exe -d="E:\hydrus db" --no_db_temp_files
 </code></pre></div>
 <p>You can also add --help to your program path, like this:</p>
 <ul>
@@ -3265,7 +3265,7 @@
 <p>Which gives you a full listing of all below arguments, however this will not work with the built hydrus_client executables, which are bundled as a non-console programs and will not give you text output to any console they are launched from. As hydrus_client.exe is the most commonly run version of the program, here is the list, with some more help about each command:</p>
 <h2 id="-d_db_dir_--db_dir_db_dir"><strong><code>-d DB_DIR, --db_dir DB_DIR</code></strong><a class="headerlink" href="#-d_db_dir_--db_dir_db_dir" title="Permanent link">&para;</a></h2>
 <p>Lets you customise where hydrus should use for its database directory. This is install_dir/db by default, but many advanced deployments will move this around, as described <a href="database_migration.html">here</a>. When an argument takes a complicated value like a path that could itself include whitespace, you should wrap it in quote marks, like this:</p>
-<div class="highlight"><pre><span></span><code>-d=&quot;E:\my hydrus\hydrus db&quot;
+<div class="highlight"><pre><span></span><code>-d="E:\my hydrus\hydrus db"
 </code></pre></div>
 <p>You can set <code>~/hydrus_db</code> and it will expand to your userdir correctly.</p>
 <h2 id="--temp_dir_temp_dir"><strong><code>--temp_dir TEMP_DIR</code></strong><a class="headerlink" href="#--temp_dir_temp_dir" title="Permanent link">&para;</a></h2>
@@ -3301,11 +3301,13 @@
 <p>This starts the program with 'Profile Mode' turned on, which captures the performance of boot functions. This is also a way to get Profile Mode on the server, although support there is very limited. Since Profile Mode is now split into different types, note this specifically turns on "db" Profile Mode.</p>
 <h1 id="client-specific_arguments">client-specific arguments<a class="headerlink" href="#client-specific_arguments" title="Permanent link">&para;</a></h1>
 <h2 id="--pause_network_traffic"><strong><code>--pause_network_traffic</code></strong><a class="headerlink" href="#--pause_network_traffic" title="Permanent link">&para;</a></h2>
-<p>This starts the program with <code>network-&gt;pause-&gt;all new network traffic</code> on. Useful for debugging a downloader in your boot session that is going crazy or stopping a problem subscription from launching.</p>
+<p>This starts the client with <code>network-&gt;pause-&gt;all new network traffic</code> on. Useful for debugging a downloader in your boot session that is going crazy or stopping a problem subscription from launching.</p>
 <h2 id="--win_qt_darkmode_test"><strong><code>--win_qt_darkmode_test</code></strong><a class="headerlink" href="#--win_qt_darkmode_test" title="Permanent link">&para;</a></h2>
-<p><strong>Windows only:</strong> This starts the program with Qt's 'darkmode' detection enabled, as <a href="https://doc.qt.io/qt-6/qguiapplication.html#platform-specific-arguments">here</a>, set to 1 mode. It will override any existing qt.conf, so it is only for experimentation. We are going to experiment more with the 2 mode, but that locks the style to <code>windows</code>, and can't handle switches between light and dark mode.</p>
+<p><strong>Windows only:</strong> This starts the client with Qt's 'darkmode' detection enabled, as <a href="https://doc.qt.io/qt-6/qguiapplication.html#platform-specific-arguments">here</a>, set to 1 mode. It will override any existing qt.conf, so it is only for experimentation. We are going to experiment more with the 2 mode, but that locks the style to <code>windows</code>, and can't handle switches between light and dark mode.</p>
 <h2 id="--no_qt_multimedia"><strong><code>--no_qt_multimedia</code></strong><a class="headerlink" href="#--no_qt_multimedia" title="Permanent link">&para;</a></h2>
-<p>This stops the program from attempting to load the QtMultimedia libraries. Some environments have damaged or unstable QtMultimedia packages that appear to exist but cause segfaults on import; this resolves it.</p>
+<p>This stops the client from attempting to load the QtMultimedia libraries. Some environments have damaged or unstable QtMultimedia packages that appear to exist but cause segfaults on import; this resolves it.</p>
+<h2 id="--non_interactive_update"><strong><code>--non_interactive_update</code></strong><a class="headerlink" href="#--non_interactive_update" title="Permanent link">&para;</a></h2>
+<p>This stops the client from asking any yes/no questions during update. These are rare (they are usually "do you want to schedule a lot of maintenance work now?"), but they do block update until answered, so if you need to do a headless/absent update, add this and the update will make the default choice.</p>
 <h1 id="server-specific_arguments">server-specific arguments<a class="headerlink" href="#server-specific_arguments" title="Permanent link">&para;</a></h1>
 <p>The server also takes an optional <em>positional</em> argument of 'start' (start the server, the default), 'stop' (stop any existing server), or 'restart' (do a stop, then a start), which should go before any of the above arguments.</p>
 
@@ -3328,7 +3330,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="July 12, 2026 19:34:14 UTC">July 12, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 22, 2026 15:43:05 UTC">September 22, 2026</span>
   </span>
 
     
@@ -3436,17 +3438,6 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"/></svg>
     </a>
   
-    
-    
-    
-    
-      
-      
-    
-    <a href="https://www.patreon.com/hydrus_dev" target="_blank" rel="noopener" title="www.patreon.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M490 153.8c-.1-65.4-51-119-110.7-138.3-74.2-24-172-20.5-242.9 12.9C50.6 68.9 23.6 157.7 22.6 246.2 21.8 319 29 510.6 137.2 512c80.3 1 92.3-102.5 129.5-152.3 26.4-35.5 60.5-45.5 102.4-55.9 72-17.8 121.1-74.7 121-150z"/></svg>
-    </a>
-  
 </div>
       
     </div>
@@ -3462,10 +3453,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tracking", "navigation.sections", "navigation.tabs", "content.tabs.link", "navigation.top", "search.suggest", "content.code.annotate", "navigation.instant", "content.action.edit"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tracking", "navigation.sections", "navigation.tabs", "content.tabs.link", "navigation.top", "search.suggest", "content.code.annotate", "navigation.instant", "content.action.edit"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

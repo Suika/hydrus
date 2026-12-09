@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -670,6 +670,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Big updates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v691_vuln" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        all clients v691 and earlier should update to v692 or later
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1273,6 +1290,34 @@
     
   
     Filtering Duplicates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="external_programs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External Programs
   
 
     
@@ -3041,34 +3086,6 @@
   
   
     <li class="md-nav__item">
-      <a href="support.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Financial Support
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="changelog.html" class="md-nav__link">
         
   
@@ -3226,6 +3243,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Big updates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v691_vuln" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        all clients v691 and earlier should update to v692 or later
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3345,19 +3379,19 @@
 </ul>
 </div>
 <div class="tabbed-block">
-<p>I generally recommend Linux users <a href="running_from_source.html">run from source</a>, but I do offer an Ubuntu-built built release every week. To set up this built release:</p>
+<p>I generally recommend Linux users <a href="running_from_source.html">run from source</a>, but I do offer an Ubuntu-built built release every week:</p>
 <ul>
-<li>Get the .tar.zst from the github releases page. Extract it anywhere you like and create a shortcut to the 'hydrus_client' executable in the base install dir. The build is made on Ubuntu, so if you run something else, compatibility is hit and miss.</li>
-<li>If you have problems running the Ubuntu build, <a href="running_from_source.html">running from source</a> is almost always an improvement.</li>
+<li>For the built release, just get the .tar.zst from the github releases page. Extract it anywhere you like and create a shortcut to the 'hydrus_client' executable in the base install dir. The build is made on Ubuntu, so if you run something else, compatibility is hit and miss.</li>
+<li><strong>If you have problems running the Ubuntu build, <a href="running_from_source.html">running from source</a> is almost always an improvement.</strong></li>
 <li>You can also try <a href="wine.html">running the Windows version in Wine/Bottles</a>.</li>
 <li><strong>Third parties (not maintained by Hydrus Developer)</strong>:  <ul>
-<li>(These both run from source, so if you have trouble with the built release, they may work better for you!)</li>
+<li>(These both run from source under the hood, so if you have trouble with the built release, they may work better for you!)</li>
 <li><a href="https://aur.archlinux.org/packages/hydrus/">AUR package</a> - <em>Although please note that since AUR packages work off your system python, this has been known to cause issues when Arch suddenly updates to the latest Qt or something before we have had a chance to test things and it breaks hydrus. If you can, try just <a href="running_from_source.html">running from source</a> yourself instead, where we can control things better!</em></li>
 <li><a href="https://flathub.org/apps/details/io.github.hydrusnetwork.hydrus">flatpak</a> </li>
 </ul>
 </li>
 </ul>
-<p>Then please check which of these notes may apply to you:</p>
+<p>Also, please check which of these notes may apply to you:</p>
 <div class="admonition note">
 <p class="admonition-title">Qt compatibility</p>
 <p>If <code>hydrus_client</code> fails to run, and from terminal it says something like this:</p>
@@ -3387,13 +3421,13 @@
 <div class="admonition note">
 <p class="admonition-title">installing mpv</p>
 <ul>
-<li>You might need to get 'libmpv1' or 'libmpv2' to get mpv working and playing video/audio. This is the mpv <em>library</em>, not the necessarily the player. Check <em>help-&gt;about</em> to see if it is available--if not, see if you can get it like so:<ul>
-<li><code>sudo apt install libmpv1</code> or <code>sudo apt install libmpv2</code></li>
+<li>You might need to get <code>libmpv1</code> or <code>libmpv2</code> or <code>mpv-libs</code> to get mpv working and playing video/audio. This is the mpv <em>library</em>, not the necessarily the player. Check <em>help-&gt;about</em> to see if it is available--if not, see if you can get it like so:<ul>
+<li><code>sudo apt install libmpv1</code> or <code>sudo apt install libmpv2</code>. For Fedora you are looking at <code>sudo dnf install mpv-libs</code>.</li>
 <li>Use <em>options-&gt;media</em> to set your audio/video/animations to 'show using mpv' once you have it installed.</li>
 <li>If the <code>help-&gt;about</code> window provides you an mpv error popup like this:<br />
 <div class="highlight"><pre><span></span><code>OSError: /lib/x86_64-linux-gnu/libgio-2.0.so.0: undefined symbol: g_module_open_full
 (traceback)
-pyimod04_ctypes.install.&lt;locals&gt;.PyInstallerImportError: Failed to load dynlib/dll &#39;libmpv.so.1&#39;. Most likely this dynlib/dll was not found when the application was frozen.
+pyimod04_ctypes.install.&lt;locals&gt;.PyInstallerImportError: Failed to load dynlib/dll 'libmpv.so.1'. Most likely this dynlib/dll was not found when the application was frozen.
 </code></pre></div>
 Then please do this:  <ol>
 <li>Search your /usr/ dir for <code>libgmodule*</code>. You are looking for something like <code>libgmodule-2.0.so</code>. Users report finding it in <code>/usr/lib64/</code> and <code>/usr/lib/x86_64-linux-gnu</code>.</li>
@@ -3524,7 +3558,7 @@ Then please do this:  <ol>
 <p>Source users need to use <a href="running_from_source.html#selecting_version_tag">special git commands</a> to select particular versions.</p>
 <p>When hydrus updates a database through several versions, it does it one version at a time. It will attempt 290-&gt;291 and then save, 291-&gt;292 and then save, 292-&gt;293 and then save, and so on. If any step fails, it will roll back to the last saved version. So, an update that tries to do 290-&gt;300 that fails might leave a database on version 293. If you then attempt to install and update to v297, it will then start with 293-294. This is usually fine, but in rare situations it can cause bitrot.  <strong>Again, it is very important you make a backup of your known working copy before starting a process like this so you can roll back and try a different version if things go very wrong.</strong></p>
 <p>If you narrow the gap down to just one version and still get an error, please let me know. If the problem is ever quick to appear and ugly/serious-looking, and perhaps talking about a "bootloader" or "dll" issue, then try doing a clean install as above. I am very interested in these sorts of problems and will be happy to help figure out a fix with you (and everyone else who might be affected).</p>
-<p><em>All that said, and while updating is complex and every client is different, various user reports over the years suggest this route works and is efficient: 204 &gt; 238 &gt; 246 &gt; 291 &gt; 328 &gt; 335 (clean install) &gt; 376 &gt; 421 &gt; 466 (clean install) &gt; 474 &gt; 480 &gt; 521 (maybe clean install) &gt; 527 (special clean install) &gt; 535 &gt; 558 &gt; 571 (clean install) &gt; 603 &gt; 652 &gt; 662 (clean install)</em> </p>
+<p><em>All that said, and while updating is complex and every client is different, various user reports over the years suggest this route works well: <a href="https://github.com/hydrusnetwork/hydrus/releases/tag/v204">204</a> &gt; <a href="https://github.com/hydrusnetwork/hydrus/releases/tag/v238">238</a> &gt; <a href="https://github.com/hydrusnetwork/hydrus/releases/tag/v246">246</a> &gt; <a href="https://github.com/hydrusnetwork/hydrus/releases/tag/v291">291</a> &gt; <a href="https://github.com/hydrusnetwork/hydrus/releases/tag/v328">328</a> &gt; <a href="https://github.com/hydrusnetwork/hydrus/releases/tag/v335">335</a> (clean install) &gt; <a href="https://github.com/hydrusnetwork/hydrus/releases/tag/v376">376</a> &gt; <a href="https://github.com/hydrusnetwork/hydrus/releases/tag/v421">421</a> &gt; <a href="https://github.com/hydrusnetwork/hydrus/releases/tag/v466">466</a> (clean install) &gt; <a href="https://github.com/hydrusnetwork/hydrus/releases/tag/v474">474</a> &gt; <a href="https://github.com/hydrusnetwork/hydrus/releases/tag/v480">480</a> &gt; <a href="https://github.com/hydrusnetwork/hydrus/releases/tag/v521">521</a> (maybe clean install) &gt; <a href="https://github.com/hydrusnetwork/hydrus/releases/tag/v527">527</a> (special clean install) &gt; <a href="https://github.com/hydrusnetwork/hydrus/releases/tag/v535">535</a> &gt; <a href="https://github.com/hydrusnetwork/hydrus/releases/tag/v558">558</a> &gt; <a href="https://github.com/hydrusnetwork/hydrus/releases/tag/v571">571</a> (clean install) &gt; <a href="https://github.com/hydrusnetwork/hydrus/releases/tag/v603">603</a> &gt; <a href="https://github.com/hydrusnetwork/hydrus/releases/tag/v652">652</a> &gt; <a href="https://github.com/hydrusnetwork/hydrus/releases/tag/v662">662</a> (clean install) &gt; <a href="https://github.com/hydrusnetwork/hydrus/releases/tag/v692">692</a>.</em> </p>
 <details class="note">
 <summary>334-&gt;335</summary>
 <p>We moved from python 2 to python 3.</p>
@@ -3579,6 +3613,18 @@ Then please do this:  <ol>
 <li>We no longer have the macOS App, sorry!</li>
 <li>If you run from source, there are no special instructions. Update as normal.</li>
 </ul>
+</details>
+<h3 id="v691_vuln">all clients v691 and earlier should update to v692 or later<a class="headerlink" href="#v691_vuln" title="Permanent link">&para;</a></h3>
+<details class="note">
+<summary>691 vulnerability</summary>
+<p>At release of v691, an AI scanner discovered that hydrus had an important security flaw allowing remote code execution when loading a certain type of object from storage. Certain network and UI I/O used the vulnerable routine.</p>
+<ul>
+<li>For a client, the risk occurred when importing a user-made object like a downloader or when talking to a hydrus server like the PTR</li>
+<li><em>EDIT: I originally thought the Client API was vulnerable, but additional testing has shown it was not.</em></li>
+<li>The server was not affected by the vulnerability.</li>
+</ul>
+<p>After investigating the 5,000+ publicly shared downloaders and 27,000+ PTR update files, I did not find any use of the exploit and am confident that there was no widespread use of the flaw.</p>
+<p>The flaw is fixed in v692. Users who are running v691 or earlier should update to v692 or later.</p>
 </details>
 <h2 id="backing_up">Backing up<a class="headerlink" href="#backing_up" title="Permanent link">&para;</a></h2>
 <div class="admonition danger">
@@ -3684,7 +3730,7 @@ Almost every OS you can name.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="August 5, 2026 21:04:04 UTC">August 5, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 29, 2026 18:01:23 UTC">October 29, 2026</span>
   </span>
 
     
@@ -3792,17 +3838,6 @@ Almost every OS you can name.</p>
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"/></svg>
     </a>
   
-    
-    
-    
-    
-      
-      
-    
-    <a href="https://www.patreon.com/hydrus_dev" target="_blank" rel="noopener" title="www.patreon.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M490 153.8c-.1-65.4-51-119-110.7-138.3-74.2-24-172-20.5-242.9 12.9C50.6 68.9 23.6 157.7 22.6 246.2 21.8 319 29 510.6 137.2 512c80.3 1 92.3-102.5 129.5-152.3 26.4-35.5 60.5-45.5 102.4-55.9 72-17.8 121.1-74.7 121-150z"/></svg>
-    </a>
-  
 </div>
       
     </div>
@@ -3818,10 +3853,10 @@ Almost every OS you can name.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tracking", "navigation.sections", "navigation.tabs", "content.tabs.link", "navigation.top", "search.suggest", "content.code.annotate", "navigation.instant", "content.action.edit"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tracking", "navigation.sections", "navigation.tabs", "content.tabs.link", "navigation.top", "search.suggest", "content.code.annotate", "navigation.instant", "content.action.edit"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

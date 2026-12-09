@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1073,6 +1073,34 @@
     
   
     Filtering Duplicates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="external_programs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External Programs
   
 
     
@@ -2923,34 +2951,6 @@
   
   
     <li class="md-nav__item">
-      <a href="support.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Financial Support
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="changelog.html" class="md-nav__link">
         
   
@@ -3093,7 +3093,7 @@ The client runs with default permissions of <code>1000:1000</code>, <del>this ca
 <h4 id="the_container_will_not_fix_the_permissions_inside_the_db_folder_chown_your_db_folder_content_on_your_own">The container will <strong>NOT</strong> fix the permissions inside the db folder. <strong>CHOWN YOUR DB FOLDER CONTENT ON YOUR OWN</strong><a class="headerlink" href="#the_container_will_not_fix_the_permissions_inside_the_db_folder_chown_your_db_folder_content_on_your_own" title="Permanent link">&para;</a></h4>
 <p>If you have enough RAM, mount <code>/tmp</code> as tmpfs. If not, download more RAM.</p>
 <p>Example compose file:
-<div class="highlight"><pre><span></span><code><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;3.8&#39;</span>
+<div class="highlight"><pre><span></span><code><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">'3.8'</span>
 <span class="nt">volumes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">tor-config</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">driver</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local</span>
@@ -3186,7 +3186,7 @@ The client runs with default permissions of <code>1000:1000</code>, <del>this ca
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hydrus-client:/hydb</span>
 
 <span class="w">  </span><span class="nt">tor-socks-proxy</span><span class="p">:</span>
-<span class="w">    </span><span class="c1">#network_mode: &quot;container:myvpn_container&quot; # in case you have a vpn container</span>
+<span class="w">    </span><span class="c1">#network_mode: "container:myvpn_container" # in case you have a vpn container</span>
 <span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tor-socks-proxy</span>
 <span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">peterdavehello/tor-socks-proxy:latest</span>
 <span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
@@ -3202,12 +3202,12 @@ The client runs with default permissions of <code>1000:1000</code>, <del>this ca
 <span class="w">      </span><span class="nt">hybooru</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service_started</span>
 <span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
-<span class="w">        </span><span class="nt">HYBOORU_TOR_SERVICE_HOSTS</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;80:hybooru:80&#39;</span>
-<span class="w">        </span><span class="nt">HYBOORU_TOR_SERVICE_VERSION</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;3&#39;</span>
+<span class="w">        </span><span class="nt">HYBOORU_TOR_SERVICE_HOSTS</span><span class="p">:</span><span class="w"> </span><span class="s">'80:hybooru:80'</span>
+<span class="w">        </span><span class="nt">HYBOORU_TOR_SERVICE_VERSION</span><span class="p">:</span><span class="w"> </span><span class="s">'3'</span>
 <span class="w">        </span><span class="nt">HYSERV_TOR_SERVICE_HOSTS</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">45870:hydrusserver:45870,45871:hydrusserver:45871</span>
-<span class="w">        </span><span class="nt">HYSERV_TOR_SERVICE_VERSION</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;3&#39;</span>
+<span class="w">        </span><span class="nt">HYSERV_TOR_SERVICE_VERSION</span><span class="p">:</span><span class="w"> </span><span class="s">'3'</span>
 <span class="w">        </span><span class="nt">HYCLNT_TOR_SERVICE_HOSTS</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">45868:hydrusclient:45868,45869:hydrusclient:45869</span>
-<span class="w">        </span><span class="nt">HYCLNT_TOR_SERVICE_VERSION</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;3&#39;</span>
+<span class="w">        </span><span class="nt">HYCLNT_TOR_SERVICE_VERSION</span><span class="p">:</span><span class="w"> </span><span class="s">'3'</span>
 <span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tor-config:/var/lib/tor/hidden_service</span><span class="w"> </span>
 </code></pre></div>
@@ -3351,17 +3351,6 @@ docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"/></svg>
     </a>
   
-    
-    
-    
-    
-      
-      
-    
-    <a href="https://www.patreon.com/hydrus_dev" target="_blank" rel="noopener" title="www.patreon.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M490 153.8c-.1-65.4-51-119-110.7-138.3-74.2-24-172-20.5-242.9 12.9C50.6 68.9 23.6 157.7 22.6 246.2 21.8 319 29 510.6 137.2 512c80.3 1 92.3-102.5 129.5-152.3 26.4-35.5 60.5-45.5 102.4-55.9 72-17.8 121.1-74.7 121-150z"/></svg>
-    </a>
-  
 </div>
       
     </div>
@@ -3377,10 +3366,10 @@ docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tracking", "navigation.sections", "navigation.tabs", "content.tabs.link", "navigation.top", "search.suggest", "content.code.annotate", "navigation.instant", "content.action.edit"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tracking", "navigation.sections", "navigation.tabs", "content.tabs.link", "navigation.top", "search.suggest", "content.code.annotate", "navigation.instant", "content.action.edit"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

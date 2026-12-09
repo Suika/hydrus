@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1071,6 +1071,34 @@
     
   
     Filtering Duplicates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="external_programs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External Programs
   
 
     
@@ -3035,34 +3063,6 @@
   
   
     <li class="md-nav__item">
-      <a href="support.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Financial Support
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="changelog.html" class="md-nav__link">
         
   
@@ -3342,12 +3342,12 @@
 <p class="admonition-title">Danger</p>
 <p><strong>As always, I recommend creating a backup before you try any of this, just in case it goes wrong.</strong></p>
 </div>
-<p>If you would like to move your files and thumbnails to new locations, hit <em>database-&gt;move media files</em>, giving you this dialog:</p>
+<p>If you would like to move your files and thumbnails to new locations, hit <code>database-&gt;locations</code>, giving you this dialog:</p>
 <p><img alt="" src="images/db_migration.png" /></p>
 <p>The buttons let you add more locations and remove old ones. The operations on this dialog are simple and atomic--at no point is your db ever invalid.</p>
 <p><strong>Beneath db?</strong> means that the path is beneath the main db dir and so is stored internally as a relative path. Portable paths will still function if the database changes location between boots (for instance, if you run the client from a USB drive and it mounts under a different location).</p>
 <p><strong>Weight</strong> means the relative amount of media you would like to store in that location. It only matters if you are spreading your files across multiple locations. If location A has a weight of 1 and B has a weight of 2, A will get approximately one third of your files and B will get approximately two thirds.</p>
-<p><strong>Max Size</strong> means the max total size of files the client will want to store in that location. Again, it only matters if you are spreading your files across multiple locations, but it is a simple way to ensure you don't go over a particular smaller hard drive's size. One location must always be limitless. This is not precise, so give it some padding. When one location is maxed out, the remaining locations will distribute the remainder of the files according to their respective weights. <em>For the meantime, this will not update by itself. If you import many files, the location may go over its limit and you will have to revisit 'move media files' to rebalance your files again. Bear with me--I will fix this soon with the background migrate.</em> </p>
+<p><strong>Max Size</strong> means the max total size of files the client will want to store in that location. Again, it only matters if you are spreading your files across multiple locations, but it is a simple way to ensure you don't go over a particular smaller hard drive's size. One location must always be limitless. This is not precise, so give it some padding. When one location is maxed out, the remaining locations will distribute the remainder of the files according to their respective weights. <em>For the meantime, this will not update by itself. If you import many files, the location may go over its limit and you will have to revisit <code>database-&gt;locations</code> to rebalance your files again. Bear with me--I will fix this soon with the background migrate.</em> </p>
 <p>Let's set up an example move:</p>
 <p><img alt="" src="images/db_migration_move_pending.png" /></p>
 <p>I made several changes:</p>
@@ -3369,7 +3369,7 @@
 <h2 id="granularity">granularity<a class="headerlink" href="#granularity" title="Permanent link">&para;</a></h2>
 <p><span class="hydrus-warning">ADVANCED</span></p>
 <p>When you first start, the hydrus database stores its files in a two-hex 'granularity'. This means that your files or thumbnails are split into two sets of 256 folders called 'fxx' or 'txx', where 'xx' is 00-ff in hexadecimal and corresponding to the prefix hex of a particular file hash. As the largest clients ran into the millions of files, each subfolder was getting pretty large, slowing access latency in certain cases (e.g. "open externally" causing an external video player to scan the origin folder to search for subtitle files). We realised we needed a finer granularity of storage.</p>
-<p>As of v660, we are experimenting with three-hex storage, which means that each 'fxx' or 'txx' folder now has 16 subfolders, 0-f, and thus each internal prefix would be 'fxxx' and 'txxx', for two sets of 4096 partitions. You can see your current granularity on the <code>database-&gt;move media files</code> dialog and open up a sub-panel just to handle this variable:</p>
+<p>As of v660, we are experimenting with three-hex storage, which means that each 'fxx' or 'txx' folder now has 16 subfolders, 0-f, and thus each internal prefix would be 'fxxx' and 'txxx', for two sets of 4096 partitions. You can see your current granularity on the <code>database-&gt;locations</code> dialog and open up a sub-panel just to handle this variable:</p>
 <p><img alt="" src="images/db_migration_granularity_panel.png" /></p>
 <p>Changing your granularity means moving every single file and thumbnail in your collection. There are two issues with this:</p>
 <h3 id="it_can_take_a_while">it can take a while<a class="headerlink" href="#it_can_take_a_while" title="Permanent link">&para;</a></h3>
@@ -3435,6 +3435,10 @@
 </ol>
 <p>You should now have <em>something</em> like this (let's say the D drive is the fast SSD, and E is the high capacity HDD):</p>
 <p><img alt="" src="images/db_migration_example.png" /></p>
+<div class="admonition info">
+<p class="admonition-title">File Folder Permissions</p>
+<p>Make sure that hydrus has read/write permissions to any new db or folder structures you point it at! This can be a subtle question in some NAS/Docker setups, where permissions rules can be sophisticated. Make sure the username that runs the hydrus process has full read/write access (which sometimes includes an extra "append" access, to <em>create</em> a new file), and make sure it applies to subfolders too.</p>
+</div>
 <h2 id="to_new_OS">moving to a new machine<a class="headerlink" href="#to_new_OS" title="Permanent link">&para;</a></h2>
 <p>The hydrus database is completely portable. Everything that makes your client your client is stored within what I have described above--there are no settings stored in a conf file somewhere in your OS. As well as moving your hydrus client around the same system, you can move it to another computer quite easily. You are generally looking at creating a new install and then moving your "db" folder from the old location to the new. It all jumps between Windows/Linux/macOS with no big modifications needed. The one thing you do need to check is the paths the database uses to talk to other parts of the local hard drive--for instance the location of an Export Folder.</p>
 <p>If the OSes are the same (e.g. Windows to Windows), moving from one machine to another is usually pretty easy. Going from one OS type to another, however, introduces a couple of extra wrinkles.</p>
@@ -3461,10 +3465,10 @@
 <p>Boot up your newly assembled client, and if your files or thumbnails are stored outside of <code>install_folder/db/client_files</code>, there's a good chance it will complain about them being missing. Don't panic! Just tell the repair dialog the correct new locations, and it'll stitch itself back together.</p>
 <p>Then:</p>
 <ul>
-<li>check <code>options-&gt;external programs</code> and update anything as needed</li>
+<li>check <code>options-&gt;open externally</code> and update anything as needed</li>
 <li>check <code>options-&gt;exporting</code> and update the default export directory</li>
 <li>check a file's <code>right-click-&gt;share-&gt;export files</code> window to see what the default export path there is</li>
-<li>check <code>database-&gt;move media files</code> and remove any empty stubs from the old system</li>
+<li>check <code>database-&gt;locations</code> and remove any empty stubs from the old system</li>
 <li>edit your import folders to point at the correct locations</li>
 <li>edit your export folders to point at the correct locations</li>
 <li>unpause import/export folders</li>
@@ -3492,7 +3496,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="May 20, 2026 19:49:53 UTC">May 20, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 19, 2026 20:52:20 UTC">September 19, 2026</span>
   </span>
 
     
@@ -3600,17 +3604,6 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"/></svg>
     </a>
   
-    
-    
-    
-    
-      
-      
-    
-    <a href="https://www.patreon.com/hydrus_dev" target="_blank" rel="noopener" title="www.patreon.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M490 153.8c-.1-65.4-51-119-110.7-138.3-74.2-24-172-20.5-242.9 12.9C50.6 68.9 23.6 157.7 22.6 246.2 21.8 319 29 510.6 137.2 512c80.3 1 92.3-102.5 129.5-152.3 26.4-35.5 60.5-45.5 102.4-55.9 72-17.8 121.1-74.7 121-150z"/></svg>
-    </a>
-  
 </div>
       
     </div>
@@ -3626,10 +3619,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tracking", "navigation.sections", "navigation.tabs", "content.tabs.link", "navigation.top", "search.suggest", "content.code.annotate", "navigation.instant", "content.action.edit"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tracking", "navigation.sections", "navigation.tabs", "content.tabs.link", "navigation.top", "search.suggest", "content.code.annotate", "navigation.instant", "content.action.edit"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
